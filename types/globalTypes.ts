@@ -6,10 +6,11 @@ export interface Meta {
     totalPages: number,
     hasNextPage: boolean,
     hasPreviousPage: boolean,
-}
+};
 export interface PaginationParams {
     page?: number,
     limit?: number,
     sortBy?: string,
-    sortOrder?: string
-}
+    sortOrder?: string,
+    search?: string,
+};
