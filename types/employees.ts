@@ -22,7 +22,7 @@ export interface PostMembersResponse {
   joinedAt: string;
   leftAt: string;
 }
-export type GetMembersListResponse = Meta & PostMembersResponse;
+export type GetMembersListResponse = {items:PostMembersResponse[], meta:Meta, }
 export interface PostMembersBody {
   employeeId: string;
   joinedAt: string;
@@ -30,7 +30,7 @@ export interface PostMembersBody {
 export type GetEmployeesListParams = PaginationParams & {
   isActive?: boolean;
 };
-export type GetEmployeesListResponse = Meta & EmployeesListResponse;
+export type GetEmployeesListResponse = {items:EmployeesListResponse[], meta:Meta};
 
 export interface PostEmployeesListBody {
   userId?: string;
@@ -68,8 +68,8 @@ export interface ListTeamsResponse {
   leaderId: string;
   isActive: boolean;
 }
-export type GetListTeamResponse = Meta & ListTeamsResponse;
-export interface PostListTeamsBody {
+export type GetListTeamResponse = {items:ListTeamsResponse, meta:Meta};
+export interface PatchListTeamsBody {
   name: string;
   leaderId?: string;
   isActive?: boolean;
@@ -89,7 +89,7 @@ export interface GetTeamMembersByIdResponse {
   leftAt: string;
 }
 
-export type GetListTeamMembersResponse = Meta & GetTeamMembersByIdResponse;
+export type GetListTeamMembersResponse = {items: GetTeamMembersByIdResponse, meta:Meta};
 
 export interface TeamMembersLeaveBody {
   leftAt: string;

@@ -1,30 +1,33 @@
 import { Meta, PaginationParams } from "./globalTypes"
+export type  AppointmentTypes = "measurement"| "installation"| "service";
+export type AppointmentsStatus = "planned"| "en_route"| "in_progress"| "completed"| "cancelled"
 
-export type GetListAppointmetsParams = PaginationParams & {
+
+
+export type GetListAppointmentsParams = PaginationParams & {
     orderId?: string,
-    type?: string,
-    status? :string,
+    type?: AppointmentTypes,
+    status?: AppointmentsStatus,
     teamId?: string,
     employeeId?:string,
 };
-
-export interface ListAppointmetsBody {
+export interface GetListAppointmentsResponse {
+    items: AppointmentResponse[],
+    meta: Meta,
+}
+export interface AppointmentBody {
   orderId: string,
-  type: string,
+  type: AppointmentTypes,
   startsAt: string,
   endsAt:string,
-  status?: string,
+  status?: AppointmentsStatus ,
   teamId?: string,
   employeeId?: string,
   notes?: string  
 };
-export type GetListAppointmetsResponse = Meta & ListAppointmetsBody & {
-    id:string;
-    createdAt:string,
-    updatedAt:string,
-};
 
-export type ListAppointmentsResponse = ListAppointmetsBody & {
+
+export type AppointmentResponse = AppointmentBody & {
     id:string;
     createdAt:string,
     updatedAt:string,

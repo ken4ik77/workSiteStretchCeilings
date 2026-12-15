@@ -4,11 +4,11 @@ import { cookies } from "next/headers";
 
 
 interface LeaveParam {
-    param: Promise<{id:string}>
+    params: Promise<{id:string}>
 }
 
-export const POST = async (req: NextRequest, {param} :LeaveParam) => { 
-    const {id} = await param;
+export const POST = async (req: NextRequest, {params} :LeaveParam) => { 
+    const {id} = await params;
     const cookieStorage = await cookies();
     const body = await req.json();
     const res = await globalServer.post(`/team-members/${id}/leave`, body, {

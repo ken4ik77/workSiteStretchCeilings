@@ -1,0 +1,154 @@
+.sideBar {
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  min-height: 100vh;
+  background: #111827;
+  color: #e5e7eb;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: "Inter", system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ---------- ШАПКА ---------- */
+.sideBarHeader {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  column-gap: 14px;
+  align-items: center;
+  padding: 24px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.sideBarLogo {
+  grid-row: 1 / span 2;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #6366f1, #34d399);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+}
+
+.sideBarMain {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.sideBarMainInfo {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #8b93a7;
+}
+
+/* ---------- НАВІГАЦІЯ ---------- */
+.sideBarNav {
+  flex: 1;
+  padding: 24px 12px;
+}
+
+.hSideBar {
+  margin: 0 0 16px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b7488;
+}
+
+.sideBarList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.SideBarListElement {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  border-radius: 14px;
+  transition: background 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.SideBarListElement:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Активний пункт (додавати вручну або через usePathname) */
+.SideBarListElementActive {
+  background: #4f46e5;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+}
+
+.SideBarListElementActive:hover {
+  background: #4f46e5;
+}
+
+.sideBarIcon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.sideBarLink {
+  flex: 1;
+  padding: 16px 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: #e5e7eb;
+  text-decoration: none;
+}
+
+/* ---------- НИЗ (активна зміна) ---------- */
+.sideBarFooter {
+  margin: 0 16px 16px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+.sideBarStatus {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #8b93a7;
+}
+
+/* зелена крапка + "ОНЛАЙН" справа */
+.sideBarStatus::after {
+  content: "● ОНЛАЙН";
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #34d399;
+}
+
+.sideBarObject {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.sideBarMeta {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #8b93a7;
+}
+
+.sideBarMeta:last-child {
+  margin-bottom: 0;
+}

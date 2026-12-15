@@ -3,24 +3,22 @@ import { globalServer } from "@/services/serverConfig";
 import { cookies } from "next/headers";
 
 interface EmployeesParam {
-    param : Promise<{id: string}>
+    params : Promise<{id: string}>
 }
 
-export const GET = async (req: NextRequest, {param} : EmployeesParam) => {
-    const {id} = await param;
+export const GET = async (req: NextRequest, {params} : EmployeesParam) => {
+    const {id} = await params;
     const cookieStorage = await cookies()
-    const params = Object.fromEntries(req.nextUrl.searchParams.entries());
         const res = await globalServer.get(`/employees/${id}`, {
-            params,
             headers: {cookie:cookieStorage.toString()}
         })
         return NextResponse.json(res.data);
  };
-export const POST = async (req: NextRequest, {param} :EmployeesParam) => { 
-    const {id} = await param;
+export const PATCH = async (req: NextRequest, {params} :EmployeesParam) => { 
+    const {id} = await params;
     const cookieStorage = await cookies();
     const body = await req.json();
-    const res = await globalServer.post(`/employees/${id}`, body, {
+    const res = await globalServer.patch(`/employees/${id}`, body, {
         headers: {cookie:cookieStorage.toString()}
     })
     return NextResponse.json(res.data);
