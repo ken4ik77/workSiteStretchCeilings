@@ -13,7 +13,7 @@ export const getError = (err: unknown) => {
 
 export const getAuthHeaders = async () => {
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get("accessToken")?.value;
+  const accessToken = cookieStore.get("AccessToken")?.value;
 
   if (!accessToken) {
     return null;

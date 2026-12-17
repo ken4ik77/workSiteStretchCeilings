@@ -7,10 +7,10 @@ import { NextResponse } from "next/server";
 export const POST = async () => {
     try {
         const cookieStorage = await cookies();
-        if (!cookieStorage.get("refreshToken")) {
+        if (!cookieStorage.get("RefreshToken")) {
             return NextResponse.json({ success: false });
         }
-        if (cookieStorage.get("accessToken")) {
+        if (cookieStorage.get("AccessToken")) {
             return NextResponse.json({ success: true });
         }
 
@@ -29,10 +29,10 @@ export const POST = async () => {
                 expires: cookie.expires ? new Date(cookie.expires) : undefined,
             };
             if (cookie.refreshToken) {
-                cookieStorage.set("refreshToken", cookie.refreshToken, options)
+                cookieStorage.set("RefreshToken", cookie.refreshToken, options)
             }
             if (cookie.accessToken) {
-                cookieStorage.set("accessToken", cookie.accessToken, options)
+                cookieStorage.set("AccessToken", cookie.accessToken, options)
             }
         }
         return NextResponse.json({success: true});

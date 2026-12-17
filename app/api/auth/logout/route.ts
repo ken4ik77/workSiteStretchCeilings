@@ -11,8 +11,8 @@ export const POST = async () => {
                 Cookie: cookieStorage.toString()
             }
         })
-        cookieStorage.delete("accessToken");
-        cookieStorage.delete("refreshToken");
+        cookieStorage.delete("AccessToken");
+        cookieStorage.delete("RefreshToken");
         return NextResponse.json(res.data);
     } catch (error) {
         const err = error as AxiosError<{ message: string }>;

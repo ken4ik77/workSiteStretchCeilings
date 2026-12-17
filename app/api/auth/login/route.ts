@@ -21,10 +21,10 @@ export const POST = async (req: NextRequest) => {
       };
 
       if (cookie.accessToken) {
-        cookieStorage.set("accessToken", cookie.accessToken, options);
+        cookieStorage.set("AccessToken", cookie.accessToken, options);
       }
       if (cookie.refreshToken) {
-        cookieStorage.set("refreshToken", cookie.refreshToken, options);
+        cookieStorage.set("RefreshToken", cookie.refreshToken, options);
       }
     }
     console.log(6);
