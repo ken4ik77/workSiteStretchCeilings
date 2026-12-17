@@ -1,11 +1,12 @@
-import { EmployeesListResponse, GetEmployeesListParams, GetEmployeesListResponse, GetListTeamMembers, GetListTeamMembersResponse, GetListTeamResponse, GetListTeamsParams, GetMembersListParams, GetMembersListResponse, GetTeamMembersByIdResponse, ListTeamsResponse, PatchEmployeesListBody, PatchListTeamsBody, PostEmployeesListBody, PostListTeamsBody, PostMembersBody, PostMembersResponse, TeamMembersLeaveBody } from "@/types/employees";
+import { EmployeesListResponse, GetEmployeesListParams, GetEmployeesListResponse, GetListTeamMembers, GetListTeamMembersResponse, GetListTeamResponse, GetListTeamsParams, GetMembersListParams, GetMembersListResponse, GetTeamMembersByIdResponse, ListTeamsResponse, PatchEmployeesListBody, PostEmployeesListBody, PostListTeamsBody
+    , PostMembersBody, PostMembersResponse, TeamMembersLeaveBody } from "@/types/employees";
 import { proxyServer } from "./serverConfig";
-import { SrvRecord } from "dns";
 
 
 
-export const getMembers = async (params:GetMembersListParams ) => { 
-    const res = await proxyServer.get<GetMembersListResponse>(`/teams`, {params});
+
+export const getMembers = async (teamId:string,params:GetMembersListParams ) => { 
+    const res = await proxyServer.get<GetMembersListResponse>(`/teams${teamId}/members`, {params});
     return res.data;
 };
 export const postMembers = async (teamId: string, body: PostMembersBody) => { 
@@ -29,7 +30,7 @@ export const patchEmployeesById = async (token: string, id:string, body:PatchEmp
     return res.data;
 };
 export const getListTeams = async (params:GetListTeamsParams ) => { 
-    const res = await proxyServer.get<GetListTeamResponse>(`/teams`, {params});
+    const res = await proxyServer.get<GetListTeamResponse[]>(`/teams`, {params});
     return res.data;
 };
 export const postListTeams = async (token: string, body: PostListTeamsBody) => { 
@@ -40,7 +41,7 @@ export const getTeamsById = async (id:string ) => {
     const res = await proxyServer.get<ListTeamsResponse>(`/teams/${id}`,);
     return res.data;
 };
-export const patchTeamsById = async (token: string, id:string, body:PatchListTeamsBody) => { 
+export const patchTeamsById = async (token: string, id:string, body:PostListTeamsBody) => { 
     const res = await proxyServer.patch<ListTeamsResponse>(`/teams/${id}`, body);
     return res.data;
 };

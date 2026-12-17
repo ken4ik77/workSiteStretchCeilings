@@ -14,6 +14,6 @@ export const getAppointmentsById = async (id:string) => {
     return res.data;
 };
 export const patchAppointmentsById = async (token: string,id:string, body: AppointmentBody) => { 
-    const res = await proxyServer.patch<AppointmentResponse>(`/appointments`, body);
+    const res = await proxyServer.patch<AppointmentResponse>(`/appointments/${id}`, body);
     return res.data;
 };

@@ -61,15 +61,15 @@ export type GetListTeamsParams = PaginationParams & {
   isActive: boolean;
 };
 export interface ListTeamsResponse {
-  id: string;
-  createdAt: string;
-  updatedAt: string;
-  name: string;
-  leaderId: string;
-  isActive: boolean;
-}
-export type GetListTeamResponse = {items:ListTeamsResponse, meta:Meta};
-export interface PatchListTeamsBody {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    name: string;
+    leaderId: string;
+    isActive: boolean;
+    }
+export type GetListTeamResponse = {items:ListTeamsResponse[], meta:Meta};
+export interface PostListTeamsBody {
   name: string;
   leaderId?: string;
   isActive?: boolean;
@@ -89,7 +89,7 @@ export interface GetTeamMembersByIdResponse {
   leftAt: string;
 }
 
-export type GetListTeamMembersResponse = {items: GetTeamMembersByIdResponse, meta:Meta};
+export type GetListTeamMembersResponse = {items: GetTeamMembersByIdResponse[], meta:Meta};
 
 export interface TeamMembersLeaveBody {
   leftAt: string;
